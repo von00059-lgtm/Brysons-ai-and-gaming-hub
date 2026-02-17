@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Scan</title>
+    <style>
+        body {
+            background-color: black;
+            color: lime;
+            font-family: monospace;
+            text-align: center;
+            padding-top: 100px;
+        }
+        #progress {
+            width: 80%;
+            background-color: #222;
+            margin: 20px auto;
+        }
+        #bar {
+            width: 0%;
+            height: 30px;
+            background-color: lime;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Remote System Access Initiated...</h1>
+<p id="status">Connecting to target device...</p>
+
+<div id="progress">
+    <div id="bar"></div>
+</div>
+
+<button onclick="startHack()">Begin Scan</button>
+
+<script>
+function startHack() {
+    let width = 0;
+    let bar = document.getElementById("bar");
+    let status = document.getElementById("status");
+
+    let interval = setInterval(function() {
+        if (width >= 100) {
+            clearInterval(interval);
+            status.innerHTML = "Device Compromised...<br><br>Just kidding 😂 You got trolled!";
+        } else {
+            width++;
+            bar.style.width = width + "%";
+
+            if (width == 30) status.innerHTML = "Accessing photos...";
+            if (width == 60) status.innerHTML = "Downloading embarrassing data...";
+            if (width == 85) status.innerHTML = "Notifying FBI...";
+        }
+    }, 40);
+}
+</script>
+
+</body>
+</html>
