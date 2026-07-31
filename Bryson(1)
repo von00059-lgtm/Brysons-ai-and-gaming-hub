@@ -1,0 +1,27 @@
+socket.on("join", (user) => {
+
+    users.push({
+        id: socket.id,
+        name: user.name,
+        avatar: user.avatar
+    });
+
+    io.emit("users", users);
+
+    io.emit("notification", {
+        text: `${user.name} joined the chat`
+    });
+
+});
+
+socket.on("message", (msg) => {
+    io.emit("message", msg);
+});
+
+socket.on("disconnect", () => {
+
+    users = users.filter(user => user.id !== socket.id);
+
+    io.emit("users", users);
+
+});
